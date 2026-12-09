@@ -32,11 +32,15 @@ public final class TraitRoleEligibility {
 
     // Owner request 2026-11-05: the Savior's sanity bar is pinned full, so sanity-related good traits are never
     // offered to that role. Matched by full trait id; other roles keep their pools unchanged.
+    // 2026-12-09 the owner extended the list with anxiety, dopamine and self-esteem (also mood-only on the Savior).
     // 所有者 2026-11-05：救世主理智恒满，因此该身份永远不获得与理智相关的好人词条；按完整词条 id 匹配，
-    // 其他身份的天赋池不变。
+    // 其他身份的天赋池不变。2026-12-09 所有者追加焦虑、多巴胺、自尊（对救世主同样只有理智向效果）。
     private static final Identifier SAVIOR_ROLE_ID = Identifier.of(SPARKWITCH_MOD_ID, "savior");
     private static final Set<Identifier> SAVIOR_EXCLUDED_SANITY_TRAITS = Set.of(
             Identifier.of("sparktraits", "task_master"),
+            Identifier.of("sparktraits", "anxiety"),
+            Identifier.of("sparktraits", "dopamine"),
+            Identifier.of("sparktraits", "self_esteem"),
             Identifier.of("sparktraits", "steady"),
             Identifier.of("sparktraits", "extroverted"),
             Identifier.of("sparktraits", "introverted"),

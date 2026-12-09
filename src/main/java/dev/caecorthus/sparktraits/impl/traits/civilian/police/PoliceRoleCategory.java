@@ -60,4 +60,14 @@ public final class PoliceRoleCategory {
                 && !SPARKWITCH_USEC_ID.equals(role.identifier())
                 && !SPARKWITCH_SAVIOR_ID.equals(role.identifier());
     }
+
+    /**
+     * Gun police roles that may roll and use Heavy Artillery. SparkWitch's Savior is excluded by owner decision
+     * 2026-12-09: it never rolls the trait and the runtime blast radius ignores it even when the trait is locked on.
+     * 可抽取并使用重炮的枪械警职。SparkWitch 的救世主按所有者 2026-12-09 的决定排除：
+     * 既不参与抽取，即使管理员锁定了该天赋，运行时也不会吃到重炮的爆炸范围。
+     */
+    public static boolean canReceiveHeavyArtilleryTrait(Role role) {
+        return canReceiveGunPoliceTraits(role) && !SPARKWITCH_SAVIOR_ID.equals(role.identifier());
+    }
 }
